@@ -1,6 +1,8 @@
 package librenms
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"net/http"
 )
@@ -199,4 +201,40 @@ func (c *Client) UpdateDevice(identifier string, payload *DeviceUpdateRequest) (
 	}
 	patchResp := new(BaseResponse)
 	return patchResp, c.do(req, patchResp)
+}
+
+// UnmarshalJSON implements custom unmarshalling for Device. Some LibreNMS releases
+// (e.g. 26.9) return `location` from GET /devices/:id as a location object instead
+// of the location name; both forms decode to the location name.
+func (d *Device) UnmarshalJSON(data []byte) error {
+	type deviceAlias Device
+	aux := struct {
+		*deviceAlias
+		Location json.RawMessage `json:"location"`
+	}{deviceAlias: (*deviceAlias)(d)}
+
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+
+	d.Location = nil
+	raw := bytes.TrimSpace(aux.Location)
+	switch {
+	case len(raw) == 0 || bytes.Equal(raw, []byte("null")):
+	case raw[0] == '{':
+		var loc struct {
+			Location *string `json:"location"`
+		}
+		if err := json.Unmarshal(raw, &loc); err != nil {
+			return fmt.Errorf("failed to unmarshal device location: %w", err)
+		}
+		d.Location = loc.Location
+	default:
+		var name string
+		if err := json.Unmarshal(raw, &name); err != nil {
+			return fmt.Errorf("failed to unmarshal device location: %w", err)
+		}
+		d.Location = &name
+	}
+	return nil
 }
