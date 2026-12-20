@@ -156,3 +156,17 @@ func TestJSONString_UnmarshalJSON(t *testing.T) {
 	var bad librenms.JSONString
 	r.Error(json.Unmarshal([]byte(`{"a":`), &bad))
 }
+
+func TestJSONString_MarshalJSON(t *testing.T) {
+	r := require.New(t)
+
+	data, err := json.Marshal(struct {
+		A librenms.JSONString `json:"a"`
+		B librenms.JSONString `json:"b"`
+	}{A: `{"x":[1,2]}`})
+	r.NoError(err)
+	r.JSONEq(`{"a":{"x":[1,2]},"b":null}`, string(data))
+
+	_, err = json.Marshal(librenms.JSONString(`{"x":`))
+	r.Error(err)
+}

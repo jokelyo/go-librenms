@@ -46,7 +46,8 @@ type (
 
 	// JSONString holds a JSON document as a string. Older LibreNMS releases return
 	// some fields (e.g. alert rule builder/extra) as JSON-encoded strings, while
-	// newer releases return them as JSON objects. Both decode to the compact JSON text.
+	// newer releases return them as JSON objects. Both decode to the compact JSON text,
+	// and it is encoded as the raw JSON document (or null when empty).
 	JSONString string
 
 	// Client is the main structure for the LibreNMS client.
@@ -343,4 +344,16 @@ func (j *JSONString) UnmarshalJSON(data []byte) error {
 	}
 	*j = JSONString(buf.String())
 	return nil
+}
+
+// MarshalJSON implements the JSON marshaling for the JSONString type. The value is
+// sent as a raw JSON document rather than a JSON-encoded string.
+func (j JSONString) MarshalJSON() ([]byte, error) {
+	if j == "" {
+		return []byte("null"), nil
+	}
+	if !json.Valid([]byte(j)) {
+		return nil, fmt.Errorf("invalid JSON in JSONString: %q", string(j))
+	}
+	return []byte(j), nil
 }

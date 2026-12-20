@@ -61,17 +61,17 @@ type (
 	//
 	// See https://docs.librenms.org/API/Alerts/#add_rule for field descriptions.
 	AlertRuleCreateRequest struct {
-		Builder      string `json:"builder"` // encoded JSON
-		Devices      []int  `json:"devices"`
-		Disabled     Bool   `json:"disabled,omitempty"`
-		Groups       []int  `json:"groups"`
-		Locations    []int  `json:"locations"`
-		Name         string `json:"name"`
-		Notes        string `json:"notes,omitempty"`
-		ProcedureURL string `json:"proc,omitempty"`
-		Query        string `json:"query,omitempty"`
-		Rule         string `json:"rule,omitempty"`
-		Severity     string `json:"severity"` // ok, warning, critical
+		Builder      JSONString `json:"builder"` // rule builder JSON document
+		Devices      []int      `json:"devices"`
+		Disabled     Bool       `json:"disabled,omitempty"`
+		Groups       []int      `json:"groups"`
+		Locations    []int      `json:"locations"`
+		Name         string     `json:"name"`
+		Notes        string     `json:"notes,omitempty"`
+		ProcedureURL string     `json:"proc,omitempty"`
+		Query        string     `json:"query,omitempty"`
+		Rule         string     `json:"rule,omitempty"`
+		Severity     string     `json:"severity"` // ok, warning, critical
 
 		Acknowledgement *bool `json:"acknowledgement,omitempty"` // send alerts when an alert is acknowledged
 		Invert          *bool `json:"invert,omitempty"`          // invert the rule match
