@@ -8,7 +8,7 @@ updates:
     schedule:
       interval: "weekly"
     commit-message:
-      prefix: "chore(deps)"
+      prefix: "deps"
     # combine weekly go.mod updates into single PR
     groups:
       all-go-updates:

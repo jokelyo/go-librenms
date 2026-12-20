@@ -89,6 +89,6 @@ fmt.Printf("Hostname: %s\n", deviceResp.Devices[0].Hostname)
 
 Releases are managed by [release-please](https://github.com/googleapis/release-please).
 
-1. Merge changes to `main` using [Conventional Commits](https://www.conventionalcommits.org/) in the commit (squash-merge PR) title, e.g. `feat: add ports endpoints` or `fix: handle string device_id`. `feat` bumps the minor version, `fix` bumps the patch version, and `feat!`/`BREAKING CHANGE` bumps the minor version while we are pre-1.0.
+1. Merge changes to `main` using [Conventional Commits](https://www.conventionalcommits.org/) in the commit (squash-merge PR) title, e.g. `feat: add ports endpoints` or `fix: handle string device_id`. `feat` bumps the minor version, `fix` and `deps` bump the patch version, and `feat!`/`BREAKING CHANGE` bumps the minor version while we are pre-1.0.
 2. release-please opens (and keeps updated) a `chore(main): release X.Y.Z` PR that bumps `CHANGELOG.md` and `.release-please-manifest.json`.
 3. Merging that PR tags the commit `vX.Y.Z` and publishes a GitHub release with the generated notes.
