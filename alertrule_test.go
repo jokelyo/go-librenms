@@ -1,6 +1,7 @@
 package librenms_test
 
 import (
+	"encoding/json"
 	"net/http"
 	"testing"
 
@@ -190,4 +191,33 @@ func TestClient_UpdateAlertRule_MissingID(t *testing.T) {
 
 	r.Error(err, "UpdateAlertRule returned an error")
 	r.Equal("rule ID is required for updating an alert rule", err.Error(), "Unexpected error message for missing ID")
+}
+
+func TestAlertRuleCreateRequest_OperationsJSON(t *testing.T) {
+	r := require.New(t)
+
+	// nil Operations are omitted so the API leaves existing operations unchanged
+	req := librenms.AlertRuleCreateRequest{Name: "rule", Severity: "critical"}
+	data, err := json.Marshal(req)
+	r.NoError(err)
+	r.NotContains(string(data), `"operations"`)
+	r.NotContains(string(data), `"count"`)
+
+	// an empty, non-nil slice is sent to clear operations
+	req.Operations = []librenms.AlertRuleOperationRequest{}
+	data, err = json.Marshal(req)
+	r.NoError(err)
+	r.Contains(string(data), `"operations":[]`)
+
+	to := 3
+	req.Operations = []librenms.AlertRuleOperationRequest{{
+		OperationPhase:     "problem",
+		EscalationStepFrom: 1,
+		EscalationStepTo:   &to,
+		StartInSeconds:     60,
+		Transports:         []string{"1", "g2"},
+	}}
+	data, err = json.Marshal(req)
+	r.NoError(err)
+	r.Contains(string(data), `"operations":[{"operation_phase":"problem","escalation_step_from":1,"escalation_step_to":3,"start_in_seconds":60,"step_duration_seconds":0,"transports":["1","g2"]}]`)
 }

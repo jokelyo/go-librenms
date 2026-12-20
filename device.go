@@ -29,7 +29,7 @@ type (
 		CryptoPass              *string  `json:"cryptopass"`
 		DisableNotify           Bool     `json:"disable_notify"`
 		Disabled                Bool     `json:"disabled"`
-		Display                 *string  `json:"display"`
+		Display                 *string  `json:"display"` // computed from DisplayTemplate; update display_template to change it
 		DisplayTemplate         *string  `json:"display_template"`
 		Features                *string  `json:"features"`
 		Hardware                string   `json:"hardware"`
