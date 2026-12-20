@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/jokelyo/go-librenms/compare/v0.4.0...v0.4.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* decode device location returned as an object (LibreNMS 26.9) ([#28](https://github.com/jokelyo/go-librenms/issues/28)) ([4149b7e](https://github.com/jokelyo/go-librenms/commit/4149b7e837b4fec6fa961c76994747af24eef342))
+
 ## [0.4.0](https://github.com/jokelyo/go-librenms/compare/v0.3.0...v0.4.0) (2026-12-20)
 
 
