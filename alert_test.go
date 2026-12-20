@@ -12,9 +12,9 @@ import (
 
 const (
 	testAlertID             = 9
-	testEndpointAlerts      = "/api/v0/alerts"
-	testEndpointAlert       = "/api/v0/alerts/9"
-	testEndpointAlertUnmute = "/api/v0/alerts/unmute/9"
+	testEndpointAlerts      = "/api/v0/faults"
+	testEndpointAlert       = "/api/v0/faults/9"
+	testEndpointAlertUnmute = "/api/v0/faults/unmute/9"
 )
 
 // This init function will register handlers for alert-related API endpoints.

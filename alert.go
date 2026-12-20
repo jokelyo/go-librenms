@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	alertEndpoint = "alerts"
+	alertEndpoint = "faults" // renamed from "alerts" in LibreNMS 26.x
 )
 
 type (
