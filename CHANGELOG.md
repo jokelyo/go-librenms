@@ -1,6 +1,17 @@
 ## 0.3.0
  * Add basic slog logging
 
+## [0.4.0](https://github.com/jokelyo/go-librenms/compare/v0.3.0...v0.4.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* support LibreNMS 26.x API ([#24](https://github.com/jokelyo/go-librenms/issues/24))
+
+### Features
+
+* support LibreNMS 26.x API ([#24](https://github.com/jokelyo/go-librenms/issues/24)) ([99c333d](https://github.com/jokelyo/go-librenms/commit/99c333dea546296bbc88574808a28c6c9aeb2a46))
+
 ## 0.2.0
  * Implement alert methods
 
