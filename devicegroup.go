@@ -29,7 +29,7 @@ type (
 		Condition string            `json:"condition"`
 		Joins     [][]string        `json:"joins"`
 		Rules     []DeviceGroupRule `json:"rules"`
-		Valid     bool              `json:"valid""`
+		Valid     bool              `json:"valid"`
 	}
 
 	// DeviceGroupRule represents a rule within a device group. This is a recursive structure.

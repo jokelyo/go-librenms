@@ -44,6 +44,12 @@ type (
 	// returns some fields as strings instead of numbers, so we use this custom type.
 	Float64 float64
 
+	// JSONString holds a JSON document as a string. Older LibreNMS releases return
+	// some fields (e.g. alert rule builder/extra) as JSON-encoded strings, while
+	// newer releases return them as JSON objects. Both decode to the compact JSON text,
+	// and it is encoded as the raw JSON document (or null when empty).
+	JSONString string
+
 	// Client is the main structure for the LibreNMS client.
 	Client struct {
 		baseURL *url.URL
@@ -311,4 +317,43 @@ func (f *Float64) UnmarshalJSON(data []byte) error {
 
 	*f = Float64(value)
 	return nil
+}
+
+// UnmarshalJSON implements the JSON unmarshalling for the JSONString type.
+func (j *JSONString) UnmarshalJSON(data []byte) error {
+	trimmed := bytes.TrimSpace(data)
+	if bytes.Equal(trimmed, []byte("null")) {
+		*j = ""
+		return nil
+	}
+
+	// JSON-encoded string, e.g. "{\"a\":1}"
+	if len(trimmed) > 0 && trimmed[0] == '"' {
+		var value string
+		if err := json.Unmarshal(trimmed, &value); err != nil {
+			return fmt.Errorf("failed to unmarshal JSONString: %w", err)
+		}
+		*j = JSONString(value)
+		return nil
+	}
+
+	// raw JSON object/array/scalar
+	var buf bytes.Buffer
+	if err := json.Compact(&buf, trimmed); err != nil {
+		return fmt.Errorf("failed to unmarshal JSONString: %w", err)
+	}
+	*j = JSONString(buf.String())
+	return nil
+}
+
+// MarshalJSON implements the JSON marshaling for the JSONString type. The value is
+// sent as a raw JSON document rather than a JSON-encoded string.
+func (j JSONString) MarshalJSON() ([]byte, error) {
+	if j == "" {
+		return []byte("null"), nil
+	}
+	if !json.Valid([]byte(j)) {
+		return nil, fmt.Errorf("invalid JSON in JSONString: %q", string(j))
+	}
+	return []byte(j), nil
 }

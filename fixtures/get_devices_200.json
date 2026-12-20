@@ -59,7 +59,8 @@
 			"dependency_parent_hostname": null,
 			"location": null,
 			"lat": null,
-			"lng": null
+			"lng": null,
+			"display_template": null
 		},
 		{
 			"device_id": 5,
@@ -119,7 +120,8 @@
 			"dependency_parent_hostname": null,
 			"location": "Sitting on the Dock of the Bay",
 			"lat": null,
-			"lng": null
+			"lng": null,
+			"display_template": null
 		},
 		{
 			"device_id": 2,
@@ -179,7 +181,8 @@
 			"dependency_parent_hostname": null,
 			"location": "Sitting on the Dock of the Bay",
 			"lat": "-45.08624620",
-			"lng": "37.42206480"
+			"lng": "37.42206480",
+			"display_template": null
 		}
 	],
 	"count": 3

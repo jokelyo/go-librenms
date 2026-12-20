@@ -68,7 +68,7 @@ Here's an example of how to create a new device in LibreNMS:
 // Initialize the device creation request
 deviceCreateReq := &librenms.DeviceCreateRequest{
     Hostname:      "192.168.1.10",
-    Display:       "My New Router",
+    DisplayTemplate: "My New Router",
     SNMPCommunity: "public",
     SNMPVersion:   "v2c",
 }

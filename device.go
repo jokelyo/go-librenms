@@ -29,7 +29,8 @@ type (
 		CryptoPass              *string  `json:"cryptopass"`
 		DisableNotify           Bool     `json:"disable_notify"`
 		Disabled                Bool     `json:"disabled"`
-		Display                 *string  `json:"display"`
+		Display                 *string  `json:"display"` // computed from DisplayTemplate; update display_template to change it
+		DisplayTemplate         *string  `json:"display_template"`
 		Features                *string  `json:"features"`
 		Hardware                string   `json:"hardware"`
 		Hostname                string   `json:"hostname"`
@@ -43,7 +44,7 @@ type (
 		LastPing                *string  `json:"last_ping"`
 		LastPingTimeTaken       float64  `json:"last_ping_timetaken"`
 		LastPollAttempted       *string  `json:"last_poll_attempted"`
-		LastPolled              *string  `json:"last_pulled"`
+		LastPolled              *string  `json:"last_polled"`
 		LastPolledTimeTaken     float64  `json:"last_polled_timetaken"`
 		Latitude                *Float64 `json:"lat"`
 		Longitude               *Float64 `json:"lng"`
@@ -78,7 +79,7 @@ type (
 	// DeviceCreateRequest represents the request body for creating a new device in LibreNMS.
 	DeviceCreateRequest struct {
 		Hostname            string `json:"hostname"`
-		Display             string `json:"display,omitempty"`
+		DisplayTemplate     string `json:"display_template,omitempty"` // e.g. "{{ $sysName }}"; sets the computed display name
 		ForceAdd            bool   `json:"force_add,omitempty"`
 		Hardware            string `json:"hardware,omitempty"`
 		Location            string `json:"location,omitempty"`
