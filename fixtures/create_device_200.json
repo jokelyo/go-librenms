@@ -19,7 +19,8 @@
 			"sysDescr": "Linux compute-vm-2 5.10.0-34-cloud-amd64 #1 SMP Debian 5.10.234-1 (2025-02-24) x86_64",
 			"sysName": "compute-vm-2",
 			"sysObjectID": ".1.3.6.1.4.1.8072.3.2.10",
-			"transport": "udp"
+			"transport": "udp",
+			"display_template": null
 		}
 	],
 	"message": "Device 192.168.10.5 (4) has been added successfully",

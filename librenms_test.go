@@ -1,6 +1,7 @@
 package librenms_test
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
@@ -131,4 +132,27 @@ func TestClient_ConnectionRefused(t *testing.T) {
 	_, err = client.GetDevices(nil)
 	r.Error(err, "Expected error when using client with unresponsive host")
 	r.ErrorContains(err, "connection refused", "Expected connection refused error")
+}
+
+func TestJSONString_UnmarshalJSON(t *testing.T) {
+	r := require.New(t)
+
+	tests := []struct {
+		name  string
+		input string
+		want  librenms.JSONString
+	}{
+		{"object", `{"a": 1, "b": [true]}`, `{"a":1,"b":[true]}`},
+		{"encoded string", `"{\"a\":1}"`, `{"a":1}`},
+		{"empty string", `""`, ``},
+		{"null", `null`, ``},
+	}
+	for _, tt := range tests {
+		var got librenms.JSONString
+		r.NoError(json.Unmarshal([]byte(tt.input), &got), tt.name)
+		r.Equal(tt.want, got, tt.name)
+	}
+
+	var bad librenms.JSONString
+	r.Error(json.Unmarshal([]byte(`{"a":`), &bad))
 }

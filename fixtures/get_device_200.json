@@ -57,7 +57,8 @@
 			"transport": "udp",
 			"type": "",
 			"uptime": null,
-			"version": null
+			"version": null,
+			"display_template": null
 		}
 	],
 	"status": "ok"

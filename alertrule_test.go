@@ -46,6 +46,25 @@ func TestClient_GetAlertRule(t *testing.T) {
 	rule := resp.Rules[0]
 	r.Equal(1, rule.ID, "Expected AlertRule ID 1")
 	r.Equal("Device Down! Due to no ICMP response.", rule.Name, "Unexpected name")
+
+	// builder and extra are returned as objects and decoded to compact JSON text
+	r.Contains(string(rule.Builder), `"condition":"AND"`, "Unexpected builder")
+	r.JSONEq(`{"invert":false,"recovery":true,"acknowledgement":true,"options":{"override_query":null}}`, string(rule.Extra), "Unexpected extra")
+
+	r.NotNil(rule.AlertOperationID)
+	r.Equal(1, *rule.AlertOperationID)
+	r.NotNil(rule.DefaultOperationStepDurationSeconds)
+	r.Equal(300, *rule.DefaultOperationStepDurationSeconds)
+	r.Len(rule.Operations, 1, "Expected 1 operation")
+
+	op := rule.Operations[0]
+	r.Equal("problem", op.OperationPhase)
+	r.Equal(1, op.EscalationStepFrom)
+	r.Nil(op.EscalationStepTo)
+	r.Equal(300, op.StartInSeconds)
+	r.Len(op.Transports, 2)
+	r.Equal("1", op.Transports[0].ID)
+	r.Equal("g2", op.Transports[1].ID)
 }
 
 func TestClient_GetAlertRules(t *testing.T) {
