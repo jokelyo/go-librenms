@@ -1,6 +1,7 @@
 package librenms_test
 
 import (
+	"encoding/json"
 	"net/http"
 	"testing"
 
@@ -149,3 +150,26 @@ func TestClient_UpdateDevice(t *testing.T) {
 	r.Equal("ok", deviceResp.Status, "Expected status 'ok'")
 	r.Equal("Device fields have been updated", deviceResp.Message, "Update message mismatch")
 }
+
+func TestDevice_UnmarshalJSON_Location(t *testing.T) {
+	r := require.New(t)
+
+	tests := []struct {
+		name  string
+		input string
+		want  *string
+	}{
+		{"string", `{"device_id":1,"location":"Lab"}`, ptr("Lab")},
+		{"object", `{"device_id":1,"location":{"id":1,"location":"Lab","lat":null}}`, ptr("Lab")},
+		{"null", `{"device_id":1,"location":null}`, nil},
+		{"missing", `{"device_id":1}`, nil},
+	}
+	for _, tt := range tests {
+		var d librenms.Device
+		r.NoError(json.Unmarshal([]byte(tt.input), &d), tt.name)
+		r.Equal(1, d.DeviceID, tt.name)
+		r.Equal(tt.want, d.Location, tt.name)
+	}
+}
+
+func ptr[T any](v T) *T { return &v }
